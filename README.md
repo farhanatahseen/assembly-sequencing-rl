@@ -1,33 +1,8 @@
 # Attention-Based Reinforcement Learning for Scalable Robotic Assembly Sequencing
 
-Code, dataset and results for the project report of **CSE 753 (Advanced Reinforcement Learning)**, BRAC University.
-Author: Farhana Tahseen.
-
 The project extends the idea of Trovinger et al. (ISARC 2025), where inverse kinematics handles the low-level robot
 motion and a reinforcement learning agent only decides **in which order** the blocks are assembled. We formalise this
 high-level ordering problem and solve it with an attention-based policy trained with REINFORCE.
-
-## Problem
-
-Given `N` blocks, each with a pick pose `p_i` and a goal pose `g_i`, and a precedence DAG `G` (block `j` must be placed
-before block `i`), find a feasible order `pi` that minimises the total assembly time
-
-```
-T(pi) = sum_t [ move(g_prev, p_i) + move(p_i, g_i) + t_grasp + t_release ]
-```
-
-where `g_prev` is the previous goal pose (the robot home pose for the first block). This is a precedence-constrained
-sequential ordering problem (NP-hard).
-
-## Method in short
-
-- **Policy:** transformer encoder over the blocks (self-attention with a precedence-aware bias) and a pointer decoder.
-  Blocks whose predecessors are not yet placed are masked, so every generated order is feasible.
-- **Training:** REINFORCE, `K = 8` sampled orders per instance, shared mean baseline, 6 to 20 blocks, reward = negative step time.
-- **Environments:** Env A (Euclidean move time) and Env B (kinematic, cylindrical-arm joint-space time).
-- **Baselines:** random feasible order, greedy nearest-next, simulated annealing (SA, best known), exact dynamic
-  programming (only for `N = 10`).
-- **Ablations:** MLP encoder (no attention) and attention without the precedence bias, 3 training seeds each.
 
 ## Repository structure
 
@@ -142,39 +117,8 @@ python dataset_stats.py
 python export_dataset.py
 ```
 
-## Results (Env A, Euclidean cost)
-
-Gap to the best known solution (SA), in percent, averaged over the `multi` and `random_dag` test sets at all sizes
-(10 to 50 blocks). Lower is better. Mean ± standard deviation over 3 training seeds.
-
-| Method | Greedy decoding | Best of 32 samples |
-|---|---|---|
-| Random order | 9.51 | |
-| Greedy nearest-next heuristic | 4.94 | |
-| MLP encoder (no attention) | 1.68 ± 0.04 | 0.77 ± 0.02 |
-| Attention, no precedence bias | 1.25 ± 0.07 | 0.50 ± 0.02 |
-| **Attention (full)** | **1.22 ± 0.03** | **0.47 ± 0.02** |
-
-- The attention policy is better than the MLP policy by 0.46 ± 0.06 percentage points (greedy decoding), the same sign in all seeds.
-- The precedence bias gives no measurable benefit (difference 0.03 ± 0.07 points).
-- The gap does not grow with size although training used at most 20 blocks (generalisation to 30 and 50 blocks).
-- SA is a heuristic reference, not a proven optimum. It matched exact DP at `N = 10`. At 30 and 50 blocks a 5 times longer
-  SA run improved assembly times by only 0.11 to 0.27 % on average.
-
-Full per-structure and per-size tables are in `results/`; run `python aggregate.py` to print them.
-
-## Limitations
-
-- The data is synthetic and the geometry is abstract: blocks are points, and collisions, orientation and stability are
-  not modelled. Some large instances exceed the reach of a real arm.
-- Noisy costs (a third environment) and the original paper's own method were not evaluated.
-- The timing comparison is indicative only: the policy is timed in batches, SA one instance at a time.
-
 ## Reference
 
 M. Trovinger, L. Giacobbe, T. Grantham, C. Sun, J. Chen. *Reinforcement Learning with Vision-based State Estimation for
 Generalized Robotic Assembly.* 42nd International Symposium on Automation and Robotics in Construction (ISARC), 2025.
 
-## License
-
-Add a license file of your choice (for example MIT) before sharing the repository publicly.
