@@ -1,0 +1,59 @@
+\begin{table}[htbp]
+\centering
+\caption{Hyper-parameter study of the learned policies. Gap to the best known solution (\%), averaged over the multi-site and random-DAG test instances of all sizes (one training run per setting; lower is better). Validation: best validation ratio to the nearest-next heuristic.}
+\label{tab:hyper_results}
+\footnotesize
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrrr}
+\hline
+\textbf{Model} & \textbf{Setting} & \textbf{Params (k)} & \textbf{Gap greedy} & \textbf{Gap best-of-32} & \textbf{Validation} & \textbf{Train time (min)} \\
+\hline
+Attention & Embedding size $d$: 64 & 118 & 1.35 & 0.57 & 0.972 & 24.6 \\
+ & Embedding size $d$: 128 (default) & 465 & 1.26 & 0.48 & 0.973 & 15.0 \\
+ & Embedding size $d$: 256 & 1848 & 1.05 & 0.39 & 0.972 & 43.8 \\
+\hline
+Attention & Encoder layers: 1 & 200 & 1.49 & 0.62 & 0.972 & 22.1 \\
+ & Encoder layers: 2 & 333 & 1.27 & 0.48 & 0.972 & 23.7 \\
+ & Encoder layers: 3 (default) & 465 & 1.26 & 0.48 & 0.973 & 15.0 \\
+\hline
+Attention & Learning rate: $10^{-4}$ & 465 & 1.44 & 0.61 & 0.973 & 24.1 \\
+ & Learning rate: $3\times10^{-4}$ (default) & 465 & 1.26 & 0.48 & 0.973 & 15.0 \\
+ & Learning rate: $10^{-3}$ & 465 & 1.23 & 0.49 & 0.972 & 24.2 \\
+\hline
+Attention & Samples per instance $K$: 2 & 465 & 1.80 & 0.74 & 0.974 & 18.8 \\
+ & Samples per instance $K$: 4 & 465 & 1.31 & 0.54 & 0.973 & 27.1 \\
+ & Samples per instance $K$: 8 (default) & 465 & 1.26 & 0.48 & 0.973 & 15.0 \\
+\hline
+MLP & Embedding size $d$: 64 & 68 & 1.73 & 0.80 & 0.974 & 23.8 \\
+ & Embedding size $d$: 128 (default) & 267 & 1.67 & 0.76 & 0.973 & 25.5 \\
+ & Embedding size $d$: 256 & 1058 & 1.79 & 0.86 & 0.974 & 35.1 \\
+\hline
+MLP & Learning rate: $10^{-4}$ & 267 & 1.76 & 0.78 & 0.974 & 25.5 \\
+ & Learning rate: $3\times10^{-4}$ (default) & 267 & 1.67 & 0.76 & 0.973 & 25.5 \\
+ & Learning rate: $10^{-3}$ & 267 & 1.69 & 0.78 & 0.974 & 18.1 \\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Parameter study of the non-learning methods on 20 multi-site and 20 random-DAG instances per size. Change: mean difference of the assembly time to the default simulated annealing of the main experiments (positive = worse). Greedy heuristic and exact DP have no parameters.}
+\label{tab:hyper_baselines_results}
+\footnotesize
+\begin{tabular}{llrr}
+\hline
+\textbf{Method} & \textbf{Setting} & \textbf{Change vs default SA (\%)} & \textbf{Solve time (s)} \\
+\hline
+Simulated annealing & Iterations 2\,000 & 0.34 & 0.011 \\
+ & Iterations 10\,000 & 0.08 & 0.049 \\
+ & Iterations 40\,000 & -0.05 & 0.193 \\
+ & Iterations 200\,000 & -0.14 & 1.023 \\
+ & Start temperature 0.05~s & 0.19 & 0.205 \\
+ & Start temperature 0.5~s (default) & -0.05 & 0.193 \\
+ & Start temperature 5~s & -0.01 & 0.206 \\
+\hline
+Random order & 1 sample per instance & 9.76 & 0.001 \\
+ & 10 samples (default) & 9.65 & 0.008 \\
+ & 100 samples & 9.70 & 0.238 \\
+\hline
+\end{tabular}
+\end{table}

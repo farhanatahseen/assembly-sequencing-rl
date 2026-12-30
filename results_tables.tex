@@ -1,0 +1,113 @@
+\begin{table}[htbp]
+\centering
+\caption{Comparison of all methods on the test sets (Env~A). Gap to the best known solution (\%), mean over the four sizes; for the learned policies mean$\pm$std over three training seeds. Lower is better.}
+\label{tab:res_summary}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{lrrrrrrrr}
+\hline
+ & & & \multicolumn{3}{c}{Greedy decoding} & \multicolumn{3}{c}{Best of 32} \\
+\textbf{Structure} & \textbf{Random} & \textbf{Greedy} & \textbf{MLP} & \textbf{No bias} & \textbf{Attention} & \textbf{MLP} & \textbf{No bias} & \textbf{Attention} \\
+\hline
+Tower & 1.40 & 1.20 & 0.15$\pm$0.00 & 0.11$\pm$0.01 & 0.11$\pm$0.01 & 0.05$\pm$0.00 & 0.04$\pm$0.00 & 0.04$\pm$0.00 \\
+Wall & 3.62 & 2.86 & 0.49$\pm$0.01 & 0.40$\pm$0.01 & 0.39$\pm$0.01 & 0.20$\pm$0.00 & 0.15$\pm$0.00 & 0.13$\pm$0.00 \\
+Pyramid & 4.39 & 3.25 & 0.53$\pm$0.03 & 0.42$\pm$0.00 & 0.41$\pm$0.01 & 0.22$\pm$0.01 & 0.14$\pm$0.00 & 0.14$\pm$0.01 \\
+Random DAG & 8.81 & 4.78 & 1.29$\pm$0.01 & 1.10$\pm$0.06 & 1.07$\pm$0.03 & 0.54$\pm$0.03 & 0.44$\pm$0.01 & 0.39$\pm$0.02 \\
+Multi-site & 10.22 & 5.10 & 2.08$\pm$0.07 & 1.41$\pm$0.09 & 1.37$\pm$0.05 & 0.99$\pm$0.02 & 0.56$\pm$0.04 & 0.55$\pm$0.03 \\
+\hline
+Multi-site + random DAG & 9.51 & 4.94 & 1.68$\pm$0.04 & 1.25$\pm$0.07 & 1.22$\pm$0.03 & 0.77$\pm$0.02 & 0.50$\pm$0.02 & 0.47$\pm$0.02 \\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Detailed comparison per structure type and number of blocks $N$ (Env~A). Gap to the best known solution (\%); mean$\pm$std over three training seeds for the learned policies.}
+\label{tab:res_detailed}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\resizebox{\linewidth}{!}{\begin{tabular}{llrrrrrrrr}
+\hline
+ & & & & \multicolumn{3}{c}{Greedy decoding} & \multicolumn{3}{c}{Best of 32} \\
+\textbf{Structure} & $N$ & \textbf{Random} & \textbf{Greedy} & \textbf{MLP} & \textbf{No bias} & \textbf{Attn.} & \textbf{MLP} & \textbf{No bias} & \textbf{Attn.} \\
+\hline
+Tower & 10 & 1.50 & 1.31 & 0.11$\pm$0.00 & 0.08$\pm$0.01 & 0.08$\pm$0.01 & 0.02$\pm$0.01 & 0.01$\pm$0.00 & 0.01$\pm$0.00 \\
+ & 20 & 1.63 & 1.38 & 0.17$\pm$0.01 & 0.12$\pm$0.01 & 0.13$\pm$0.02 & 0.05$\pm$0.00 & 0.04$\pm$0.00 & 0.03$\pm$0.01 \\
+ & 30 & 1.43 & 1.21 & 0.17$\pm$0.01 & 0.11$\pm$0.01 & 0.11$\pm$0.01 & 0.05$\pm$0.00 & 0.02$\pm$0.00 & 0.03$\pm$0.00 \\
+ & 50 & 1.06 & 0.89 & 0.15$\pm$0.00 & 0.13$\pm$0.01 & 0.13$\pm$0.01 & 0.09$\pm$0.01 & 0.09$\pm$0.00 & 0.08$\pm$0.01 \\
+\hline
+Wall & 10 & 3.60 & 2.88 & 0.49$\pm$0.03 & 0.33$\pm$0.03 & 0.34$\pm$0.03 & 0.12$\pm$0.01 & 0.08$\pm$0.00 & 0.06$\pm$0.00 \\
+ & 20 & 3.93 & 3.14 & 0.48$\pm$0.01 & 0.42$\pm$0.01 & 0.39$\pm$0.04 & 0.16$\pm$0.02 & 0.12$\pm$0.01 & 0.11$\pm$0.00 \\
+ & 30 & 3.80 & 2.94 & 0.47$\pm$0.02 & 0.41$\pm$0.03 & 0.39$\pm$0.02 & 0.19$\pm$0.00 & 0.15$\pm$0.01 & 0.14$\pm$0.01 \\
+ & 50 & 3.17 & 2.48 & 0.52$\pm$0.01 & 0.45$\pm$0.02 & 0.42$\pm$0.02 & 0.31$\pm$0.00 & 0.25$\pm$0.01 & 0.23$\pm$0.01 \\
+\hline
+Pyramid & 10 & 2.60 & 2.33 & 0.34$\pm$0.02 & 0.28$\pm$0.01 & 0.24$\pm$0.01 & 0.07$\pm$0.00 & 0.06$\pm$0.01 & 0.04$\pm$0.00 \\
+ & 20 & 3.89 & 3.06 & 0.51$\pm$0.04 & 0.37$\pm$0.04 & 0.38$\pm$0.04 & 0.14$\pm$0.01 & 0.07$\pm$0.01 & 0.07$\pm$0.01 \\
+ & 30 & 5.22 & 3.64 & 0.54$\pm$0.03 & 0.46$\pm$0.02 & 0.46$\pm$0.01 & 0.24$\pm$0.01 & 0.15$\pm$0.01 & 0.15$\pm$0.01 \\
+ & 50 & 5.84 & 3.95 & 0.74$\pm$0.04 & 0.59$\pm$0.02 & 0.56$\pm$0.03 & 0.41$\pm$0.01 & 0.26$\pm$0.01 & 0.28$\pm$0.01 \\
+\hline
+Random DAG & 10 & 7.05 & 4.69 & 1.63$\pm$0.04 & 1.43$\pm$0.25 & 1.41$\pm$0.09 & 0.63$\pm$0.06 & 0.45$\pm$0.07 & 0.41$\pm$0.06 \\
+ & 20 & 8.93 & 5.04 & 1.38$\pm$0.08 & 1.15$\pm$0.06 & 1.11$\pm$0.07 & 0.47$\pm$0.03 & 0.39$\pm$0.01 & 0.33$\pm$0.02 \\
+ & 30 & 9.46 & 5.04 & 1.15$\pm$0.02 & 0.98$\pm$0.06 & 0.95$\pm$0.01 & 0.51$\pm$0.01 & 0.42$\pm$0.01 & 0.36$\pm$0.03 \\
+ & 50 & 9.80 & 4.36 & 0.99$\pm$0.01 & 0.83$\pm$0.02 & 0.79$\pm$0.03 & 0.56$\pm$0.03 & 0.48$\pm$0.02 & 0.43$\pm$0.02 \\
+\hline
+Multi-site & 10 & 10.68 & 5.08 & 2.04$\pm$0.14 & 1.41$\pm$0.07 & 1.49$\pm$0.15 & 0.74$\pm$0.03 & 0.43$\pm$0.07 & 0.47$\pm$0.03 \\
+ & 20 & 10.40 & 5.09 & 2.06$\pm$0.06 & 1.43$\pm$0.14 & 1.37$\pm$0.08 & 0.96$\pm$0.04 & 0.51$\pm$0.06 & 0.46$\pm$0.04 \\
+ & 30 & 10.46 & 5.28 & 2.08$\pm$0.07 & 1.35$\pm$0.14 & 1.28$\pm$0.04 & 1.00$\pm$0.02 & 0.53$\pm$0.06 & 0.51$\pm$0.03 \\
+ & 50 & 9.33 & 4.94 & 2.13$\pm$0.06 & 1.44$\pm$0.04 & 1.35$\pm$0.07 & 1.27$\pm$0.04 & 0.77$\pm$0.03 & 0.74$\pm$0.03 \\
+\hline
+\end{tabular}}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Ablation study (Env~A, multi-site and random-DAG instances, all sizes). Gap to the best known solution (\%), mean$\pm$std over three training seeds. The difference column is the gap of the variant minus the gap of the full model for the same seed, in percentage points (positive = the full model is better).}
+\label{tab:res_ablation}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\hline
+\textbf{Model} & \textbf{Params} & \textbf{Greedy} & \textbf{Best of 32} & \textbf{Diff. greedy} & \textbf{Diff. best of 32} \\
+\hline
+Full attention policy & 465{,}224 & 1.22$\pm$0.03 & 0.47$\pm$0.02 & -- & -- \\
+Attention without precedence bias & 465{,}224 & 1.25$\pm$0.07 & 0.50$\pm$0.02 & 0.03$\pm$0.07 & 0.03$\pm$0.04 \\
+MLP encoder (no attention) & 267{,}008 & 1.68$\pm$0.04 & 0.77$\pm$0.02 & 0.46$\pm$0.06 & 0.30$\pm$0.04 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Comparison in Env~B (kinematic cost model). Gap to the best known solution (\%), mean over the four sizes; one training run of the attention policy.}
+\label{tab:res_envb}
+\footnotesize
+\begin{tabular}{lrrrr}
+\hline
+\textbf{Structure} & \textbf{Random} & \textbf{Greedy} & \textbf{Attention (greedy)} & \textbf{Attention (best of 32)} \\
+\hline
+Tower & 2.02 & 1.30 & 0.36 & 0.18 \\
+Wall & 5.61 & 3.62 & 0.67 & 0.23 \\
+Pyramid & 7.37 & 5.21 & 0.84 & 0.30 \\
+Random DAG & 9.08 & 5.28 & 1.47 & 0.68 \\
+Multi-site & 9.64 & 5.21 & 1.71 & 0.73 \\
+\hline
+Multi-site + random DAG & 9.36 & 5.24 & 1.59 & 0.70 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Mean solve time per instance in milliseconds (multi-site and random-DAG test instances). The learned policy processes 20 instances per batch, the other methods one instance at a time.}
+\label{tab:res_time}
+\footnotesize
+\begin{tabular}{lrrrr}
+\hline
+$N$ & \textbf{Greedy heuristic} & \textbf{Simulated annealing} & \textbf{Attention (greedy decoding)} & \textbf{Attention (best of 32)} \\
+\hline
+10 & 0.1 & 40.4 & 0.2 & 0.8 \\
+20 & 0.3 & 90.5 & 0.4 & 2.8 \\
+30 & 0.6 & 147.1 & 0.7 & 6.0 \\
+50 & 1.6 & 353.2 & 1.4 & 18.7 \\
+\hline
+\end{tabular}
+\end{table}
